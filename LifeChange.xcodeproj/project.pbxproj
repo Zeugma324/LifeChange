@@ -7,15 +7,61 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CA6BABEA2F2FA75000443913 /* LifeChangeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BABE92F2FA75000443913 /* LifeChangeApp.swift */; };
 		CA6BABEC2F2FA75000443913 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BABEB2F2FA75000443913 /* ContentView.swift */; };
 		CA6BABEE2F2FA75300443913 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA6BABED2F2FA75300443913 /* Assets.xcassets */; };
 		CA6BABF12F2FA75300443913 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA6BABF02F2FA75300443913 /* Preview Assets.xcassets */; };
-		CA6BABF32F2FA75300443913 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BABF22F2FA75300443913 /* Persistence.swift */; };
 		CA6BABF62F2FA75300443913 /* LifeChange.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = CA6BABF42F2FA75300443913 /* LifeChange.xcdatamodeld */; };
 		CA6BAC002F2FA75400443913 /* LifeChangeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BABFF2F2FA75400443913 /* LifeChangeTests.swift */; };
 		CA6BAC0A2F2FA75400443913 /* LifeChangeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC092F2FA75400443913 /* LifeChangeUITests.swift */; };
 		CA6BAC0C2F2FA75400443913 /* LifeChangeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC0B2F2FA75400443913 /* LifeChangeUITestsLaunchTests.swift */; };
+		CA6BAC482F2FA7C200443913 /* LifeChangeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC182F2FA7C200443913 /* LifeChangeApp.swift */; };
+		CA6BAC492F2FA7C200443913 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC192F2FA7C200443913 /* RootView.swift */; };
+		CA6BAC4A2F2FA7C200443913 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC1B2F2FA7C200443913 /* AppConstants.swift */; };
+		CA6BAC4B2F2FA7C200443913 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC1C2F2FA7C200443913 /* AppEnvironment.swift */; };
+		CA6BAC4C2F2FA7C200443913 /* JSONUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC1D2F2FA7C200443913 /* JSONUtils.swift */; };
+		CA6BAC4D2F2FA7C200443913 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC1E2F2FA7C200443913 /* KeychainStore.swift */; };
+		CA6BAC4E2F2FA7C200443913 /* RateLimiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC1F2F2FA7C200443913 /* RateLimiter.swift */; };
+		CA6BAC4F2F2FA7C200443913 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC202F2FA7C200443913 /* SettingsStore.swift */; };
+		CA6BAC502F2FA7C200443913 /* CategoryPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC222F2FA7C200443913 /* CategoryPickerView.swift */; };
+		CA6BAC512F2FA7C200443913 /* FoodItemDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC232F2FA7C200443913 /* FoodItemDetailView.swift */; };
+		CA6BAC522F2FA7C200443913 /* FridgeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC242F2FA7C200443913 /* FridgeListView.swift */; };
+		CA6BAC532F2FA7C200443913 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC262F2FA7C200443913 /* HistoryView.swift */; };
+		CA6BAC542F2FA7C200443913 /* FridgePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC282F2FA7C200443913 /* FridgePickerView.swift */; };
+		CA6BAC552F2FA7C200443913 /* MealCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC292F2FA7C200443913 /* MealCaptureView.swift */; };
+		CA6BAC562F2FA7C200443913 /* MealItemRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC2A2F2FA7C200443913 /* MealItemRowView.swift */; };
+		CA6BAC572F2FA7C200443913 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC2C2F2FA7C200443913 /* BarcodeScannerView.swift */; };
+		CA6BAC582F2FA7C200443913 /* BarcodeScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC2D2F2FA7C200443913 /* BarcodeScanView.swift */; };
+		CA6BAC592F2FA7C200443913 /* NutritionLabelCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC2E2F2FA7C200443913 /* NutritionLabelCaptureView.swift */; };
+		CA6BAC5A2F2FA7C200443913 /* ProductDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC2F2F2FA7C200443913 /* ProductDetailView.swift */; };
+		CA6BAC5B2F2FA7C200443913 /* ScanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC302F2FA7C200443913 /* ScanViewModel.swift */; };
+		CA6BAC5C2F2FA7C200443913 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC322F2FA7C200443913 /* SettingsView.swift */; };
+		CA6BAC5D2F2FA7C200443913 /* PhotoCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC342F2FA7C200443913 /* PhotoCaptureView.swift */; };
+		CA6BAC5E2F2FA7C200443913 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC362F2FA7C200443913 /* StatsView.swift */; };
+		CA6BAC9D2F2FC11100443913 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC9B2F2FC11100443913 /* TodayView.swift */; };
+		CA6BAC9E2F2FC11100443913 /* AddFoodFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC9C2F2FC11100443913 /* AddFoodFlowView.swift */; };
+		CA6BAC5F2F2FA7C200443913 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC392F2FA7C200443913 /* Enums.swift */; };
+		CA6BAC602F2FA7C200443913 /* LLMModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC3A2F2FA7C200443913 /* LLMModels.swift */; };
+		CA6BAC612F2FA7C200443913 /* NutrientModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC3B2F2FA7C200443913 /* NutrientModels.swift */; };
+		CA6BAE122F7A123400443913 /* NutrientRate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAE112F7A123400443913 /* NutrientRate.swift */; };
+		CA6BAC622F2FA7C200443913 /* ManagedObjectModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC3D2F2FA7C200443913 /* ManagedObjectModel.swift */; };
+		CA6BAC632F2FA7C200443913 /* ManagedObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC3E2F2FA7C200443913 /* ManagedObjects.swift */; };
+		CA6BAC642F2FA7C200443913 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC3F2F2FA7C200443913 /* PersistenceController.swift */; };
+		CA6BAC652F2FA7C200443913 /* FoodMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC412F2FA7C200443913 /* FoodMatcher.swift */; };
+		CA6BAC662F2FA7C200443913 /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC422F2FA7C200443913 /* LLMClient.swift */; };
+		CA6BAC672F2FA7C200443913 /* LocalFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC432F2FA7C200443913 /* LocalFileStore.swift */; };
+		CA6BAC682F2FA7C200443913 /* NutritionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC442F2FA7C200443913 /* NutritionEngine.swift */; };
+		CA6BAC692F2FA7C200443913 /* OpenFoodFactsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC452F2FA7C200443913 /* OpenFoodFactsClient.swift */; };
+		CA6BACA02F2FD11100443913 /* MealTotalsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAC9F2F2FD11100443913 /* MealTotalsHelper.swift */; };
+		CA6BACA22F2FD11100443913 /* FoodItemEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BACA12F2FD11100443913 /* FoodItemEditView.swift */; };
+		CA6BACA42F2FD11100443913 /* MealItemEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BACA32F2FD11100443913 /* MealItemEditView.swift */; };
+		CA6BACA62F2FD11100443913 /* DaySummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BACA52F2FD11100443913 /* DaySummaryView.swift */; };
+		CA6BACA82F2FD11100443913 /* DayCategories.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BACA72F2FD11100443913 /* DayCategories.swift */; };
+		CA6BACAA2F2FD11100443913 /* FoodLookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BACA92F2FD11100443913 /* FoodLookupView.swift */; };
+		13E56FE7B86E4083BA6B4F52 /* FoodItemHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC4C1DF2DEB46FDBA2E28D8 /* FoodItemHelper.swift */; };
+		8B119C5E7550410F96CA9148 /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD244D981E4E488292D2A9B8 /* LiquidGlass.swift */; };
+		CA6BAE312F7A1ABC00443913 /* CameraCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAE302F7A1ABC00443913 /* CameraCaptureView.swift */; };
+		CA6BAE5F2F7B000100443913 /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAE5E2F7B000100443913 /* PagedTabView.swift */; };
+		CA6BAE612F7B00C300443913 /* PageHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6BAE602F7B00C300443913 /* PageHeader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,17 +83,64 @@
 
 /* Begin PBXFileReference section */
 		CA6BABE62F2FA75000443913 /* LifeChange.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LifeChange.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CA6BABE92F2FA75000443913 /* LifeChangeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeChangeApp.swift; sourceTree = "<group>"; };
 		CA6BABEB2F2FA75000443913 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CA6BABED2F2FA75300443913 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CA6BABF02F2FA75300443913 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		CA6BABF22F2FA75300443913 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		CA6BABF52F2FA75300443913 /* LifeChange.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = LifeChange.xcdatamodel; sourceTree = "<group>"; };
 		CA6BABFB2F2FA75400443913 /* LifeChangeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeChangeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA6BABFF2F2FA75400443913 /* LifeChangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeChangeTests.swift; sourceTree = "<group>"; };
 		CA6BAC052F2FA75400443913 /* LifeChangeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeChangeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA6BAC092F2FA75400443913 /* LifeChangeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeChangeUITests.swift; sourceTree = "<group>"; };
 		CA6BAC0B2F2FA75400443913 /* LifeChangeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeChangeUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		CA6BAC182F2FA7C200443913 /* LifeChangeApp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LifeChangeApp.swift; sourceTree = "<group>"; };
+		CA6BAC192F2FA7C200443913 /* RootView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		CA6BAC1B2F2FA7C200443913 /* AppConstants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		CA6BAC1C2F2FA7C200443913 /* AppEnvironment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		CA6BAC1D2F2FA7C200443913 /* JSONUtils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JSONUtils.swift; sourceTree = "<group>"; };
+		CA6BAC1E2F2FA7C200443913 /* KeychainStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		CA6BAC1F2F2FA7C200443913 /* RateLimiter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RateLimiter.swift; sourceTree = "<group>"; };
+		CA6BAC202F2FA7C200443913 /* SettingsStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		CA6BAC222F2FA7C200443913 /* CategoryPickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CategoryPickerView.swift; sourceTree = "<group>"; };
+		CA6BAC232F2FA7C200443913 /* FoodItemDetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodItemDetailView.swift; sourceTree = "<group>"; };
+		CA6BAC242F2FA7C200443913 /* FridgeListView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FridgeListView.swift; sourceTree = "<group>"; };
+		CA6BAC262F2FA7C200443913 /* HistoryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		CA6BAC282F2FA7C200443913 /* FridgePickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FridgePickerView.swift; sourceTree = "<group>"; };
+		CA6BAC292F2FA7C200443913 /* MealCaptureView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealCaptureView.swift; sourceTree = "<group>"; };
+		CA6BAC2A2F2FA7C200443913 /* MealItemRowView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealItemRowView.swift; sourceTree = "<group>"; };
+		CA6BAC2C2F2FA7C200443913 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		CA6BAC2D2F2FA7C200443913 /* BarcodeScanView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BarcodeScanView.swift; sourceTree = "<group>"; };
+		CA6BAC2E2F2FA7C200443913 /* NutritionLabelCaptureView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NutritionLabelCaptureView.swift; sourceTree = "<group>"; };
+		CA6BAC2F2F2FA7C200443913 /* ProductDetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductDetailView.swift; sourceTree = "<group>"; };
+		CA6BAC302F2FA7C200443913 /* ScanViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScanViewModel.swift; sourceTree = "<group>"; };
+		CA6BAC322F2FA7C200443913 /* SettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		CA6BAC342F2FA7C200443913 /* PhotoCaptureView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PhotoCaptureView.swift; sourceTree = "<group>"; };
+		CA6BAC362F2FA7C200443913 /* StatsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		CA6BAC9B2F2FC11100443913 /* TodayView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		CA6BAC9C2F2FC11100443913 /* AddFoodFlowView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddFoodFlowView.swift; sourceTree = "<group>"; };
+		CA6BAC392F2FA7C200443913 /* Enums.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
+		CA6BAC3A2F2FA7C200443913 /* LLMModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LLMModels.swift; sourceTree = "<group>"; };
+		CA6BAC3B2F2FA7C200443913 /* NutrientModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NutrientModels.swift; sourceTree = "<group>"; };
+		CA6BAE112F7A123400443913 /* NutrientRate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NutrientRate.swift; sourceTree = "<group>"; };
+		CA6BAC3D2F2FA7C200443913 /* ManagedObjectModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ManagedObjectModel.swift; sourceTree = "<group>"; };
+		CA6BAC3E2F2FA7C200443913 /* ManagedObjects.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ManagedObjects.swift; sourceTree = "<group>"; };
+		CA6BAC3F2F2FA7C200443913 /* PersistenceController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		CA6BAC412F2FA7C200443913 /* FoodMatcher.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodMatcher.swift; sourceTree = "<group>"; };
+		2AC4C1DF2DEB46FDBA2E28D8 /* FoodItemHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodItemHelper.swift; sourceTree = "<group>"; };
+		CA6BAC422F2FA7C200443913 /* LLMClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
+		CA6BAC432F2FA7C200443913 /* LocalFileStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocalFileStore.swift; sourceTree = "<group>"; };
+		CA6BAC442F2FA7C200443913 /* NutritionEngine.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NutritionEngine.swift; sourceTree = "<group>"; };
+		CA6BAC452F2FA7C200443913 /* OpenFoodFactsClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsClient.swift; sourceTree = "<group>"; };
+		CA6BAC9F2F2FD11100443913 /* MealTotalsHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealTotalsHelper.swift; sourceTree = "<group>"; };
+		CD244D981E4E488292D2A9B8 /* LiquidGlass.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
+		CA6BAE302F7A1ABC00443913 /* CameraCaptureView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CameraCaptureView.swift; sourceTree = "<group>"; };
+		CA6BAE5E2F7B000100443913 /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
+		CA6BAE602F7B00C300443913 /* PageHeader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PageHeader.swift; sourceTree = "<group>"; };
+		CA6BACA12F2FD11100443913 /* FoodItemEditView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodItemEditView.swift; sourceTree = "<group>"; };
+		CA6BACA32F2FD11100443913 /* MealItemEditView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealItemEditView.swift; sourceTree = "<group>"; };
+		CA6BACA52F2FD11100443913 /* DaySummaryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DaySummaryView.swift; sourceTree = "<group>"; };
+		CA6BACA72F2FD11100443913 /* DayCategories.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DayCategories.swift; sourceTree = "<group>"; };
+		CA6BACA92F2FD11100443913 /* FoodLookupView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodLookupView.swift; sourceTree = "<group>"; };
+		CA6BAC6A2F2FAA6500443913 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -98,12 +191,12 @@
 		CA6BABE82F2FA75000443913 /* LifeChange */ = {
 			isa = PBXGroup;
 			children = (
-				CA6BABE92F2FA75000443913 /* LifeChangeApp.swift */,
+				CA6BAC472F2FA7C200443913 /* LifeChange */,
 				CA6BABEB2F2FA75000443913 /* ContentView.swift */,
 				CA6BABED2F2FA75300443913 /* Assets.xcassets */,
-				CA6BABF22F2FA75300443913 /* Persistence.swift */,
 				CA6BABF42F2FA75300443913 /* LifeChange.xcdatamodeld */,
 				CA6BABEF2F2FA75300443913 /* Preview Content */,
+				CA6BAC6A2F2FAA6500443913 /* Info.plist */,
 			);
 			path = LifeChange;
 			sourceTree = "<group>";
@@ -131,6 +224,165 @@
 				CA6BAC0B2F2FA75400443913 /* LifeChangeUITestsLaunchTests.swift */,
 			);
 			path = LifeChangeUITests;
+			sourceTree = "<group>";
+		};
+		CA6BAC1A2F2FA7C200443913 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC182F2FA7C200443913 /* LifeChangeApp.swift */,
+				CA6BAC192F2FA7C200443913 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CA6BAC212F2FA7C200443913 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC1B2F2FA7C200443913 /* AppConstants.swift */,
+				CA6BAC1C2F2FA7C200443913 /* AppEnvironment.swift */,
+				CA6BAC1D2F2FA7C200443913 /* JSONUtils.swift */,
+				CA6BAC1E2F2FA7C200443913 /* KeychainStore.swift */,
+				CA6BAC1F2F2FA7C200443913 /* RateLimiter.swift */,
+				CA6BAC202F2FA7C200443913 /* SettingsStore.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		CA6BAC252F2FA7C200443913 /* Fridge */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC222F2FA7C200443913 /* CategoryPickerView.swift */,
+				CA6BAC232F2FA7C200443913 /* FoodItemDetailView.swift */,
+				CA6BAC242F2FA7C200443913 /* FridgeListView.swift */,
+			);
+			path = Fridge;
+			sourceTree = "<group>";
+		};
+		CA6BAC272F2FA7C200443913 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BACA72F2FD11100443913 /* DayCategories.swift */,
+				CA6BAC9B2F2FC11100443913 /* TodayView.swift */,
+				CA6BAC9C2F2FC11100443913 /* AddFoodFlowView.swift */,
+				CA6BACA52F2FD11100443913 /* DaySummaryView.swift */,
+				CA6BACA32F2FD11100443913 /* MealItemEditView.swift */,
+				CA6BAC262F2FA7C200443913 /* HistoryView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		CA6BAC2B2F2FA7C200443913 /* MealCapture */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC282F2FA7C200443913 /* FridgePickerView.swift */,
+				CA6BACA92F2FD11100443913 /* FoodLookupView.swift */,
+				CA6BAC292F2FA7C200443913 /* MealCaptureView.swift */,
+				CA6BAC2A2F2FA7C200443913 /* MealItemRowView.swift */,
+			);
+			path = MealCapture;
+			sourceTree = "<group>";
+		};
+		CA6BAC312F2FA7C200443913 /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC2C2F2FA7C200443913 /* BarcodeScannerView.swift */,
+				CA6BAC2D2F2FA7C200443913 /* BarcodeScanView.swift */,
+				CA6BAC2E2F2FA7C200443913 /* NutritionLabelCaptureView.swift */,
+				CA6BAC2F2F2FA7C200443913 /* ProductDetailView.swift */,
+				CA6BAC302F2FA7C200443913 /* ScanViewModel.swift */,
+			);
+			path = Scanner;
+			sourceTree = "<group>";
+		};
+		CA6BAC332F2FA7C200443913 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC322F2FA7C200443913 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		CA6BAC352F2FA7C200443913 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAE302F7A1ABC00443913 /* CameraCaptureView.swift */,
+				CA6BAE5E2F7B000100443913 /* PagedTabView.swift */,
+				CA6BAE602F7B00C300443913 /* PageHeader.swift */,
+				CA6BAC342F2FA7C200443913 /* PhotoCaptureView.swift */,
+				CA6BACA12F2FD11100443913 /* FoodItemEditView.swift */,
+				CD244D981E4E488292D2A9B8 /* LiquidGlass.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		CA6BAC372F2FA7C200443913 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC362F2FA7C200443913 /* StatsView.swift */,
+			);
+			path = Stats;
+			sourceTree = "<group>";
+		};
+		CA6BAC382F2FA7C200443913 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC252F2FA7C200443913 /* Fridge */,
+				CA6BAC272F2FA7C200443913 /* History */,
+				CA6BAC2B2F2FA7C200443913 /* MealCapture */,
+				CA6BAC312F2FA7C200443913 /* Scanner */,
+				CA6BAC332F2FA7C200443913 /* Settings */,
+				CA6BAC352F2FA7C200443913 /* Shared */,
+				CA6BAC372F2FA7C200443913 /* Stats */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		CA6BAC3C2F2FA7C200443913 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC392F2FA7C200443913 /* Enums.swift */,
+				CA6BAC3A2F2FA7C200443913 /* LLMModels.swift */,
+				CA6BAC3B2F2FA7C200443913 /* NutrientModels.swift */,
+				CA6BAE112F7A123400443913 /* NutrientRate.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CA6BAC402F2FA7C200443913 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC3D2F2FA7C200443913 /* ManagedObjectModel.swift */,
+				CA6BAC3E2F2FA7C200443913 /* ManagedObjects.swift */,
+				CA6BAC3F2F2FA7C200443913 /* PersistenceController.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		CA6BAC462F2FA7C200443913 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				2AC4C1DF2DEB46FDBA2E28D8 /* FoodItemHelper.swift */,
+				CA6BAC412F2FA7C200443913 /* FoodMatcher.swift */,
+				CA6BAC422F2FA7C200443913 /* LLMClient.swift */,
+				CA6BAC432F2FA7C200443913 /* LocalFileStore.swift */,
+				CA6BAC442F2FA7C200443913 /* NutritionEngine.swift */,
+				CA6BAC452F2FA7C200443913 /* OpenFoodFactsClient.swift */,
+				CA6BAC9F2F2FD11100443913 /* MealTotalsHelper.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CA6BAC472F2FA7C200443913 /* LifeChange */ = {
+			isa = PBXGroup;
+			children = (
+				CA6BAC1A2F2FA7C200443913 /* App */,
+				CA6BAC212F2FA7C200443913 /* Core */,
+				CA6BAC382F2FA7C200443913 /* Features */,
+				CA6BAC3C2F2FA7C200443913 /* Models */,
+				CA6BAC402F2FA7C200443913 /* Persistence */,
+				CA6BAC462F2FA7C200443913 /* Services */,
+			);
+			path = LifeChange;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -263,10 +515,56 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CA6BABF32F2FA75300443913 /* Persistence.swift in Sources */,
+				CA6BAC5D2F2FA7C200443913 /* PhotoCaptureView.swift in Sources */,
+				CA6BAC572F2FA7C200443913 /* BarcodeScannerView.swift in Sources */,
 				CA6BABF62F2FA75300443913 /* LifeChange.xcdatamodeld in Sources */,
+				CA6BAC492F2FA7C200443913 /* RootView.swift in Sources */,
+				CA6BAC602F2FA7C200443913 /* LLMModels.swift in Sources */,
+				CA6BAC9D2F2FC11100443913 /* TodayView.swift in Sources */,
+				CA6BAC9E2F2FC11100443913 /* AddFoodFlowView.swift in Sources */,
+				CA6BACA02F2FD11100443913 /* MealTotalsHelper.swift in Sources */,
+				CA6BACA22F2FD11100443913 /* FoodItemEditView.swift in Sources */,
+				CA6BACA42F2FD11100443913 /* MealItemEditView.swift in Sources */,
+				CA6BACA62F2FD11100443913 /* DaySummaryView.swift in Sources */,
+				CA6BACA82F2FD11100443913 /* DayCategories.swift in Sources */,
+				CA6BACAA2F2FD11100443913 /* FoodLookupView.swift in Sources */,
+				8B119C5E7550410F96CA9148 /* LiquidGlass.swift in Sources */,
+				CA6BAE312F7A1ABC00443913 /* CameraCaptureView.swift in Sources */,
+				CA6BAE5F2F7B000100443913 /* PagedTabView.swift in Sources */,
+				CA6BAE612F7B00C300443913 /* PageHeader.swift in Sources */,
+				CA6BAC632F2FA7C200443913 /* ManagedObjects.swift in Sources */,
+				CA6BAC522F2FA7C200443913 /* FridgeListView.swift in Sources */,
+				CA6BAC482F2FA7C200443913 /* LifeChangeApp.swift in Sources */,
+				CA6BAC4F2F2FA7C200443913 /* SettingsStore.swift in Sources */,
+				CA6BAC5E2F2FA7C200443913 /* StatsView.swift in Sources */,
+				CA6BAC5B2F2FA7C200443913 /* ScanViewModel.swift in Sources */,
+				CA6BAC692F2FA7C200443913 /* OpenFoodFactsClient.swift in Sources */,
+				CA6BAC582F2FA7C200443913 /* BarcodeScanView.swift in Sources */,
+				CA6BAC4C2F2FA7C200443913 /* JSONUtils.swift in Sources */,
+				CA6BAC4A2F2FA7C200443913 /* AppConstants.swift in Sources */,
+				CA6BAC642F2FA7C200443913 /* PersistenceController.swift in Sources */,
+				CA6BAC4B2F2FA7C200443913 /* AppEnvironment.swift in Sources */,
+				CA6BAC532F2FA7C200443913 /* HistoryView.swift in Sources */,
+				CA6BAC4E2F2FA7C200443913 /* RateLimiter.swift in Sources */,
 				CA6BABEC2F2FA75000443913 /* ContentView.swift in Sources */,
-				CA6BABEA2F2FA75000443913 /* LifeChangeApp.swift in Sources */,
+				CA6BAC5C2F2FA7C200443913 /* SettingsView.swift in Sources */,
+				CA6BAC622F2FA7C200443913 /* ManagedObjectModel.swift in Sources */,
+				CA6BAC5F2F2FA7C200443913 /* Enums.swift in Sources */,
+				CA6BAC552F2FA7C200443913 /* MealCaptureView.swift in Sources */,
+				CA6BAC542F2FA7C200443913 /* FridgePickerView.swift in Sources */,
+				CA6BAC5A2F2FA7C200443913 /* ProductDetailView.swift in Sources */,
+				CA6BAC512F2FA7C200443913 /* FoodItemDetailView.swift in Sources */,
+				CA6BAC612F2FA7C200443913 /* NutrientModels.swift in Sources */,
+				CA6BAE122F7A123400443913 /* NutrientRate.swift in Sources */,
+				CA6BAC562F2FA7C200443913 /* MealItemRowView.swift in Sources */,
+				CA6BAC662F2FA7C200443913 /* LLMClient.swift in Sources */,
+				CA6BAC502F2FA7C200443913 /* CategoryPickerView.swift in Sources */,
+				CA6BAC682F2FA7C200443913 /* NutritionEngine.swift in Sources */,
+				CA6BAC4D2F2FA7C200443913 /* KeychainStore.swift in Sources */,
+				13E56FE7B86E4083BA6B4F52 /* FoodItemHelper.swift in Sources */,
+				CA6BAC652F2FA7C200443913 /* FoodMatcher.swift in Sources */,
+				CA6BAC592F2FA7C200443913 /* NutritionLabelCaptureView.swift in Sources */,
+				CA6BAC672F2FA7C200443913 /* LocalFileStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -430,8 +728,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"LifeChange/Preview Content\"";
+				DEVELOPMENT_TEAM = LY3F7ZPN7N;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LifeChange/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -458,8 +758,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"LifeChange/Preview Content\"";
+				DEVELOPMENT_TEAM = LY3F7ZPN7N;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LifeChange/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

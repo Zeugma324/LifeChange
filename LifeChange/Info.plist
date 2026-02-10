@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!--
-   Info.plist
-   LifeChange
-
-   Created by Noam Pinard on 01/02/2026.
-   Copyright (c) 2026 ___ORGANIZATIONNAME___. All rights reserved.
--->
 <plist version="1.0">
-<dict/>
+<dict>
+	<key>CFBundleName</key>
+	<string>LifeChange</string>
+	<key>CFBundleDisplayName</key>
+	<string>LifeChange</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchScreenBackground</string>
+	</dict>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Besoin d&apos;enregistrer les photos localement.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Besoin d&apos;accéder à la caméra pour scanner et prendre des photos.</string>
+</dict>
 </plist>

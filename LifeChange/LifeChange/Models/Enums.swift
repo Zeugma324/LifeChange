@@ -22,3 +22,10 @@ enum FridgeMatchType: String, Codable {
     case partial
     case none
 }
+
+enum AppTab: String, CaseIterable {
+    case today
+    case meal
+    case fridge
+    case stats
+}

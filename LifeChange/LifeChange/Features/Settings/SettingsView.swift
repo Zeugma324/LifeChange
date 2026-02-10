@@ -2,8 +2,14 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var env: AppEnvironment
+    @ObservedObject private var settings: SettingsStore
+
     @State private var apiKey = ""
     @State private var statusMessage: String?
+
+    init(settings: SettingsStore) {
+        self._settings = ObservedObject(wrappedValue: settings)
+    }
 
     var body: some View {
         Form {
@@ -11,9 +17,9 @@ struct SettingsView: View {
                 TextField("Clé API", text: $apiKey)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled(true)
-                Button("Enregistrer") {
-                    saveKey()
-                }
+
+                Button("Enregistrer") { saveKey() }
+
                 if let statusMessage {
                     Text(statusMessage)
                         .font(.caption)
@@ -22,12 +28,14 @@ struct SettingsView: View {
             }
 
             Section(header: Text("Open Food Facts")) {
-                Toggle("Recherche OFF activée", isOn: $env.settings.enableOFFSearch)
-                Toggle("Fallback v0 pour nutriments_estimated", isOn: $env.settings.enableV0Fallback)
-                Toggle("Utiliser nutriments_estimated si manquant", isOn: $env.settings.useEstimatedNutrients)
+                Toggle("Recherche OFF activée", isOn: $settings.enableOFFSearch)
+                Toggle("Fallback v0 pour nutriments (et estimés)", isOn: $settings.enableV0Fallback)
+                Toggle("Utiliser nutriments_estimated si manquant", isOn: $settings.useEstimatedNutrients)
             }
         }
         .navigationTitle("Réglages")
+        .scrollContentBackground(.hidden)
+        .liquidGlassPage()
         .onAppear {
             apiKey = env.keychain.get(.llmApiKey) ?? ""
         }

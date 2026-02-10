@@ -10,6 +10,7 @@ final class AppEnvironment: ObservableObject {
     let foodMatcher: FoodMatcher
     let llmClient: LLMClient
     let fileStore: LocalFileStore
+    @Published var selectedTab: AppTab = .today
 
     init() {
         self.persistence = PersistenceController.shared

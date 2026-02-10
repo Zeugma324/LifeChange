@@ -32,7 +32,7 @@ final class FoodMatcher {
     private func normalize(_ text: String) -> String {
         text
             .lowercased()
-            .replacingOccurrences(of: "[^a-z0-9\s]", with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "[^a-z0-9\\s]", with: " ", options: .regularExpression)
             .split(separator: " ")
             .filter { $0.count > 1 }
             .joined(separator: " ")

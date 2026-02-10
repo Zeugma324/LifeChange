@@ -41,6 +41,7 @@ enum ManagedObjectModel {
         let mealId = attribute("id", type: .UUIDAttributeType, optional: false)
         let date = attribute("date", type: .dateAttributeType, optional: false, defaultValue: Date())
         let title = attribute("title", type: .stringAttributeType, optional: true)
+        let mealCategoryName = attribute("categoryName", type: .stringAttributeType, optional: true)
         let photoLocalPath = attribute("photoLocalPath", type: .stringAttributeType, optional: true)
         let totalsJSON = attribute("totalsJSON", type: .binaryDataAttributeType, optional: true)
         let isIncomplete = attribute("isIncomplete", type: .booleanAttributeType, optional: false, defaultValue: false)
@@ -54,6 +55,10 @@ enum ManagedObjectModel {
         let confidence = attribute("confidence", type: .doubleAttributeType, optional: true)
         let fallbackName = attribute("fallbackName", type: .stringAttributeType, optional: true)
         let fallbackNutrientsJSON = attribute("fallbackNutrientsJSON", type: .binaryDataAttributeType, optional: true)
+        let energyKcalPerG = attribute("energyKcalPerG", type: .doubleAttributeType, optional: true)
+        let proteinPerG = attribute("proteinPerG", type: .doubleAttributeType, optional: true)
+        let carbsPerG = attribute("carbsPerG", type: .doubleAttributeType, optional: true)
+        let fatPerG = attribute("fatPerG", type: .doubleAttributeType, optional: true)
 
         // Category attributes
         let categoryId = attribute("id", type: .UUIDAttributeType, optional: false)
@@ -96,13 +101,14 @@ enum ManagedObjectModel {
         ]
 
         meal.properties = [
-            mealId, date, title, photoLocalPath, totalsJSON, isIncomplete,
+            mealId, date, title, mealCategoryName, photoLocalPath, totalsJSON, isIncomplete,
             mealItems, mealCategories
         ]
 
         mealItem.properties = [
             mealItemId, label, quantityGrams, quantitySource, matchStatus,
             confidence, fallbackName, fallbackNutrientsJSON,
+            energyKcalPerG, proteinPerG, carbsPerG, fatPerG,
             itemMeal, linkedFoodItem, suggestedFoodItem
         ]
 
@@ -135,7 +141,6 @@ enum ManagedObjectModel {
         let relationship = NSRelationshipDescription()
         relationship.name = name
         relationship.destinationEntity = destination
-        relationship.isToMany = toMany
         relationship.deleteRule = deleteRule
         relationship.minCount = 0
         relationship.maxCount = toMany ? 0 : 1

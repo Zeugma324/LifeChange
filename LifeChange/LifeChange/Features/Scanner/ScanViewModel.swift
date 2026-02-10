@@ -45,24 +45,7 @@ final class ScanViewModel: ObservableObject {
     }
 
     func addToFridge(product: OFFProduct, context: NSManagedObjectContext) {
-        let item = FoodItem(context: context)
-        item.id = UUID()
-        item.sourceType = FoodSourceType.off.rawValue
-        item.barcode = product.barcode
-        item.name = product.name
-        item.brand = product.brands
-        item.imageURL = product.imageURL
-        item.nutrimentsJSON = JSONUtils.data(from: product.nutriments) ?? Data()
-        item.nutrimentsEstimatedJSON = JSONUtils.data(from: product.nutrimentsEstimated ?? [:])
-        var unitMeta: [String: Any] = [:]
-        if let nutritionDataPer = product.nutritionDataPer { unitMeta["nutrition_data_per"] = nutritionDataPer }
-        if let servingSize = product.servingSize { unitMeta["serving_size"] = servingSize }
-        if let quantity = product.quantity { unitMeta["quantity"] = quantity }
-        item.unitMetaJSON = JSONUtils.data(from: unitMeta)
-        item.isInFridge = true
-        item.usageCount = 0
-        item.createdAt = Date()
-        item.updatedAt = Date()
+        let item = FoodItemHelper.upsert(from: product, context: context, setInFridge: true)
 
         do {
             try context.save()

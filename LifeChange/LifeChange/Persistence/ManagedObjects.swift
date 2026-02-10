@@ -53,6 +53,7 @@ extension Meal {
     @NSManaged public var id: UUID
     @NSManaged public var date: Date
     @NSManaged public var title: String?
+    @NSManaged public var categoryName: String?
     @NSManaged public var photoLocalPath: String?
     @NSManaged public var totalsJSON: Data?
     @NSManaged public var isIncomplete: Bool
@@ -72,15 +73,72 @@ extension Meal {
 extension MealItem {
     @NSManaged public var id: UUID
     @NSManaged public var label: String
-    @NSManaged public var quantityGrams: Double?
+    @NSManaged public var quantityGrams: NSNumber?
     @NSManaged public var quantitySource: String
     @NSManaged public var matchStatus: String
-    @NSManaged public var confidence: Double?
+    @NSManaged public var confidence: NSNumber?
     @NSManaged public var fallbackName: String?
     @NSManaged public var fallbackNutrientsJSON: Data?
+    @NSManaged public var energyKcalPerG: NSNumber?
+    @NSManaged public var proteinPerG: NSNumber?
+    @NSManaged public var carbsPerG: NSNumber?
+    @NSManaged public var fatPerG: NSNumber?
     @NSManaged public var meal: Meal
     @NSManaged public var linkedFoodItem: FoodItem?
     @NSManaged public var suggestedFoodItem: FoodItem?
+
+    var quantityGramsValue: Double? {
+        get { quantityGrams?.doubleValue }
+        set { quantityGrams = newValue.map(NSNumber.init(value:)) }
+    }
+
+    var confidenceValue: Double? {
+        get { confidence?.doubleValue }
+        set { confidence = newValue.map(NSNumber.init(value:)) }
+    }
+
+    var energyKcalPerGValue: Double? {
+        get { energyKcalPerG?.doubleValue }
+        set { energyKcalPerG = newValue.map(NSNumber.init(value:)) }
+    }
+
+    var proteinPerGValue: Double? {
+        get { proteinPerG?.doubleValue }
+        set { proteinPerG = newValue.map(NSNumber.init(value:)) }
+    }
+
+    var carbsPerGValue: Double? {
+        get { carbsPerG?.doubleValue }
+        set { carbsPerG = newValue.map(NSNumber.init(value:)) }
+    }
+
+    var fatPerGValue: Double? {
+        get { fatPerG?.doubleValue }
+        set { fatPerG = newValue.map(NSNumber.init(value:)) }
+    }
+
+    var nutrientRate: NutrientRate? {
+        get {
+            let rate = NutrientRate(
+                energyKcalPerG: energyKcalPerGValue,
+                proteinPerG: proteinPerGValue,
+                carbsPerG: carbsPerGValue,
+                fatPerG: fatPerGValue
+            )
+            return rate.isEmpty ? nil : rate
+        }
+        set {
+            energyKcalPerGValue = newValue?.energyKcalPerG
+            proteinPerGValue = newValue?.proteinPerG
+            carbsPerGValue = newValue?.carbsPerG
+            fatPerGValue = newValue?.fatPerG
+        }
+    }
+
+    var fallbackNutrients: StandardNutrients? {
+        guard let fallbackNutrientsJSON else { return nil }
+        return try? JSONDecoder().decode(StandardNutrients.self, from: fallbackNutrientsJSON)
+    }
 
     @nonobjc public class func fetchRequest() -> NSFetchRequest<MealItem> {
         NSFetchRequest<MealItem>(entityName: "MealItem")

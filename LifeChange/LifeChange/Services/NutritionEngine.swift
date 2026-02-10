@@ -16,9 +16,16 @@ final class NutritionEngine {
             return nil
         }
 
-        if let kcal = value("energy-kcal_100g") {
+        func firstValue(_ keys: [String]) -> Double? {
+            for key in keys {
+                if let found = value(key) { return found }
+            }
+            return nil
+        }
+
+        if let kcal = firstValue(["energy-kcal_100g", "energy-kcal", "energy-kcal_value"]) {
             values.energyKcal = kcal
-        } else if let kj = value("energy-kj_100g") ?? value("energy_100g") {
+        } else if let kj = firstValue(["energy-kj_100g", "energy-kj", "energy_100g", "energy"]) {
             values.energyKcal = kj * 0.239005736
         }
 

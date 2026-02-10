@@ -2,27 +2,34 @@ import SwiftUI
 import CoreData
 
 struct StatsView: View {
+    @EnvironmentObject private var env: AppEnvironment
+
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \Meal.date, ascending: false)]
     ) private var meals: FetchedResults<Meal>
 
     var body: some View {
-        NavigationView {
-            VStack(alignment: .leading, spacing: 16) {
-                StatCard(title: "Moyenne kcal / 7 jours", value: averageKcal(days: 7))
-                StatCard(title: "Moyenne kcal / 30 jours", value: averageKcal(days: 30))
-
-                Spacer()
-            }
-            .padding()
-            .navigationTitle("Stats")
-            .toolbar {
+        VStack(alignment: .leading, spacing: 16) {
+            PageHeader(title: "Stats") {
                 NavigationLink {
-                    SettingsView()
+                    SettingsView(settings: env.settings)
+                        .environmentObject(env)
                 } label: {
                     Image(systemName: "gearshape")
+                        .font(.system(size: 16, weight: .semibold))
                 }
             }
+
+            StatCard(title: "Moyenne kcal / 7 jours", value: averageKcal(days: 7))
+            StatCard(title: "Moyenne kcal / 30 jours", value: averageKcal(days: 30))
+
+            Spacer()
+        }
+        .padding(.horizontal)
+        .padding(.bottom)
+        .liquidGlassPage()
+        .safeAreaInset(edge: .bottom) {
+            Color.clear.frame(height: AppConstants.tabBarInset + AppConstants.scrollBottomBuffer)
         }
     }
 
@@ -47,12 +54,11 @@ struct StatCard: View {
                 .font(.caption)
                 .foregroundColor(.secondary)
             Text(value)
-                .font(.title2)
+                .font(.system(.title2, design: .rounded))
                 .fontWeight(.bold)
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.thinMaterial)
-        .cornerRadius(12)
+        .liquidGlassCard(cornerRadius: 18)
     }
 }

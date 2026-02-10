@@ -3,6 +3,9 @@ import SwiftUI
 struct MealItemRowView: View {
     @Binding var item: MealItemDraft
     var onPickFromFridge: () -> Void
+    var onLookup: () -> Void
+    var onDelete: () -> Void
+    @State private var showingActions = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -13,6 +16,12 @@ struct MealItemRowView: View {
                 Text("Conf. \(String(format: "%.2f", item.confidence))")
                     .font(.caption)
                     .foregroundColor(.secondary)
+                Button {
+                    onDelete()
+                } label: {
+                    Image(systemName: "trash")
+                        .foregroundColor(.red)
+                }
             }
 
             HStack {
@@ -26,8 +35,16 @@ struct MealItemRowView: View {
             matchSection
         }
         .padding()
-        .background(.thinMaterial)
-        .cornerRadius(12)
+        .liquidGlassCard(cornerRadius: 16)
+        .confirmationDialog("Associer un aliment", isPresented: $showingActions) {
+            Button("Choisir dans le Frigo") {
+                onPickFromFridge()
+            }
+            Button("Scanner / Recherche") {
+                onLookup()
+            }
+            Button("Annuler", role: .cancel) {}
+        }
     }
 
     private var quantityText: Binding<String> {
@@ -55,42 +72,59 @@ struct MealItemRowView: View {
         if let linked = item.linkedFoodItem {
             HStack {
                 Text("Associé à: \(linked.name)")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
                 Spacer()
-                Button("Changer") {
-                    onPickFromFridge()
+                Button {
+                    showingActions = true
+                } label: {
+                    Image(systemName: "chevron.right")
+                        .foregroundColor(.secondary)
                 }
+                .buttonStyle(.plain)
             }
-            .font(.subheadline)
         } else if let suggested = item.suggestedFoodItem {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Associer à \(suggested.name) ?")
-                    .font(.subheadline)
-                HStack {
-                    Button("Oui") {
+                HStack(spacing: 8) {
+                    Text("Suggestion: \(suggested.name)")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                    Button("Utiliser") {
                         item.linkedFoodItem = suggested
                         item.matchStatus = .confirmed
                     }
-                    .buttonStyle(.borderedProminent)
-
-                    Button("Non") {
-                        onPickFromFridge()
-                    }
-                    .buttonStyle(.bordered)
+                    .font(.caption)
+                    .buttonStyle(.borderless)
                 }
                 if let reason = item.matchReason {
                     Text(reason)
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
+                HStack {
+                    Spacer()
+                    Button {
+                        showingActions = true
+                    } label: {
+                        Image(systemName: "chevron.right")
+                            .foregroundColor(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         } else {
             HStack {
                 Text("Aucun match proposé")
                     .font(.subheadline)
+                    .foregroundColor(.secondary)
                 Spacer()
-                Button("Choisir dans le Frigo") {
-                    onPickFromFridge()
+                Button {
+                    showingActions = true
+                } label: {
+                    Image(systemName: "chevron.right")
+                        .foregroundColor(.secondary)
                 }
+                .buttonStyle(.plain)
             }
         }
     }

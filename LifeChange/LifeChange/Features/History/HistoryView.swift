@@ -14,23 +14,29 @@ struct HistoryView: View {
     ) private var meals: FetchedResults<Meal>
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 ForEach(filteredMeals, id: \.objectID) { meal in
                     NavigationLink {
                         MealDetailView(meal: meal)
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(meal.title ?? "Repas")
+                            Text(meal.title ?? meal.categoryName ?? "Repas")
                                 .font(.headline)
                             Text(formattedDate(meal.date))
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }
+                        .padding(.vertical, 6)
+                        .padding(.horizontal, 8)
+                        .liquidGlassCard(cornerRadius: 14)
                     }
+                    .listRowBackground(Color.clear)
                 }
             }
             .navigationTitle(mode == .today ? "Aujourd'hui" : "Historique")
+            .scrollContentBackground(.hidden)
+            .liquidGlassPage()
         }
     }
 
@@ -76,5 +82,6 @@ struct MealDetailView: View {
         }
         .padding()
         .navigationTitle("Détail repas")
+        .liquidGlassPage()
     }
 }

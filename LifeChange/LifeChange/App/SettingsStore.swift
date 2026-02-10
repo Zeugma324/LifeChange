@@ -1,8 +1,7 @@
-//
-//  SettingsStore.swift
-//  LifeChange
-//
-//  Created by Noam Pinard on 01/02/2026.
-//
-
 import Foundation
+
+final class SettingsStore: ObservableObject {
+    @Published var enableOFFSearch: Bool = true
+    @Published var enableV0Fallback: Bool = true
+    @Published var useEstimatedNutrients: Bool = false
+}

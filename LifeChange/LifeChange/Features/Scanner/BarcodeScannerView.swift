@@ -44,7 +44,16 @@ final class ScannerViewController: UIViewController, AVCaptureMetadataOutputObje
         view.layer.addSublayer(preview)
         previewLayer = preview
 
-        session.startRunning()
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            self?.session.startRunning()
+        }
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            self?.session.stopRunning()
+        }
     }
 
     override func viewDidLayoutSubviews() {

@@ -35,23 +35,39 @@ final class OpenFoodFactsClient {
             return nil
         }
 
-        let needsEstimated = includeEstimated && (product.nutrimentsEstimated == nil || product.nutrimentsEstimated?.isEmpty == true)
-        if needsEstimated && allowV0Fallback {
+        var v0Product: [String: Any]?
+        if allowV0Fallback {
             await productLimiter.wait()
-            if let estimated = try await fetchEstimatedFromV0(barcode: barcode) {
-                product = OFFProduct(
-                    barcode: product.barcode,
-                    name: product.name,
-                    brands: product.brands,
-                    imageURL: product.imageURL,
-                    nutriments: product.nutriments,
-                    nutrimentsEstimated: estimated,
-                    nutritionDataPer: product.nutritionDataPer,
-                    servingSize: product.servingSize,
-                    quantity: product.quantity
-                )
-            }
+            v0Product = try await fetchProductV0(
+                barcode: barcode,
+                fields: ["nutriments", "nutriments_estimated"]
+            )
         }
+
+        var mergedNutriments = product.nutriments
+        if let v0Nutriments = v0Product?["nutriments"] as? [String: Any],
+           !v0Nutriments.isEmpty {
+            // Préfère les valeurs v0 quand disponibles (souvent plus fiables).
+            mergedNutriments.merge(v0Nutriments, uniquingKeysWith: { _, v0 in v0 })
+        }
+
+        var mergedEstimated = product.nutrimentsEstimated
+        let needsEstimated = includeEstimated && (mergedEstimated == nil || mergedEstimated?.isEmpty == true)
+        if needsEstimated, let v0Estimated = v0Product?["nutriments_estimated"] as? [String: Any] {
+            mergedEstimated = v0Estimated
+        }
+
+        product = OFFProduct(
+            barcode: product.barcode,
+            name: product.name,
+            brands: product.brands,
+            imageURL: product.imageURL,
+            nutriments: mergedNutriments,
+            nutrimentsEstimated: mergedEstimated,
+            nutritionDataPer: product.nutritionDataPer,
+            servingSize: product.servingSize,
+            quantity: product.quantity
+        )
 
         return product
     }
@@ -112,8 +128,9 @@ final class OpenFoodFactsClient {
         )
     }
 
-    private func fetchEstimatedFromV0(barcode: String) async throws -> [String: Any]? {
-        guard let url = URL(string: "\(AppConstants.openFoodFactsV0Base)/product/\(barcode).json") else {
+    private func fetchProductV0(barcode: String, fields: [String]) async throws -> [String: Any]? {
+        let fieldList = fields.joined(separator: ",")
+        guard let url = URL(string: "\(AppConstants.openFoodFactsV0Base)/product/\(barcode).json?fields=\(fieldList)") else {
             throw OpenFoodFactsError.invalidURL
         }
 
@@ -133,12 +150,21 @@ final class OpenFoodFactsClient {
             return nil
         }
 
-        return product["nutriments_estimated"] as? [String: Any]
+        return product
     }
 
     func searchProducts(query: String) async throws -> [OFFProduct] {
         await searchLimiter.wait()
-        guard let url = URL(string: "\(AppConstants.openFoodFactsV2Base)/search?search_terms=\(query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query)") else {
+        var components = URLComponents(string: AppConstants.openFoodFactsSearchV1Base)
+        components?.queryItems = [
+            URLQueryItem(name: "search_terms", value: query),
+            URLQueryItem(name: "search_simple", value: "1"),
+            URLQueryItem(name: "action", value: "process"),
+            URLQueryItem(name: "json", value: "1"),
+            URLQueryItem(name: "page_size", value: "25"),
+            URLQueryItem(name: "fields", value: "code,product_name,product_name_fr,product_name_en,brands,image_url")
+        ]
+        guard let url = components?.url else {
             throw OpenFoodFactsError.invalidURL
         }
 
@@ -160,7 +186,11 @@ final class OpenFoodFactsClient {
 
         return products.compactMap { product in
             let code = (product["code"] as? String) ?? ""
-            let name = (product["product_name"] as? String) ?? "(Sans nom)"
+            let name =
+                (product["product_name"] as? String)
+                ?? (product["product_name_fr"] as? String)
+                ?? (product["product_name_en"] as? String)
+                ?? "(Sans nom)"
             let brands = product["brands"] as? String
             let imageURL = product["image_url"] as? String
             let nutriments = product["nutriments"] as? [String: Any] ?? [:]

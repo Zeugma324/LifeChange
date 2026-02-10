@@ -14,7 +14,7 @@ struct FridgePickerView: View {
     @State private var searchText = ""
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 ForEach(filteredItems, id: \.objectID) { item in
                     Button {
